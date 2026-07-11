@@ -65,48 +65,48 @@ function CMS(){
      const [color,setColor]=useState("");
     
  // POST API Call
-    const callPOSTAPI= async()=>{
-        try{
-            const raw={
-                name:name,
-                type:"hardwood",
-                origin:origin,
-                color:color,
-                density:770,
-                pricePerUnit:45.5,
-                description:description,
-                available:true,
-            };
+   // POST API Call
+const callPOSTAPI = async () => {
+    try {
+        const raw = {
+            name: name,
+            type: "hardwood",
+            origin: origin,
+            color: color,
+            density: 770,
+            pricePerUnit: 45.5,
+            description: description,
+            available: true,
+            image: "https://images.unsplash.com/photo-1515442261605-65987783cb6a?w=800"
+        };
 
-
-
-       
-            const response= await fetch("https://mywoods-backend-oxmp.onrender.com/api/woods",{
-                method:"POST",
-                headers:{
-                    "Content-Type":"application/json",
+        const response = await fetch(
+            "https://mywoods-backend-oxmp.onrender.com/api/woods",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
                 },
-                body:JSON.stringify(raw),
-            });
-
-            if(!response.ok){
-                throw new Error(`HTTP error!Status:${response.status}`)
+                body: JSON.stringify(raw),
             }
+        );
 
-             const result= await response.json();
+        const result = await response.json();
+        console.log(result);
 
-             console.log(result);
-             handleClose();
-           await callAPI();
-            
+        if (!response.ok) {
+            alert(result.message || JSON.stringify(result));
+            return;
         }
 
-        catch(error){
-            console.log("Error:",error);
-        }
-        
-        
-    };
+        handleClose();
+        callAPI();
+
+    } catch (error) {
+        console.log(error);
+    }
+};
+
 
 
    //  DELETE API Call
